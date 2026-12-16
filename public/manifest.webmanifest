@@ -1,0 +1,12 @@
+{
+  "name": "Giydir.com – Sanal Giyinme",
+  "short_name": "Giydir.com",
+  "description": "Kıyafetlerini sanal olarak dene ve kişisel kataloğunu düzenle.",
+  "lang": "tr-TR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5fc",
+  "theme_color": "#17102c",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

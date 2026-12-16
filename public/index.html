@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17102c"><meta name="description" content="Giydir.com ile kıyafetlerini sanal olarak dene."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Giydir.com | Sanal Giyinme</title>
+<style>
+:root{--p:#6935ed;--p2:#a13ef0;--ink:#1a1230;--muted:#777087;--bg:#f7f5fc;--line:#e9e3f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#17102c,#3b2177 68%,#7541f5);color:#fff;padding:23px 18px 27px;border-radius:0 0 25px 25px}
+.brand{font-size:26px;font-weight:900;letter-spacing:-1px}.brand span{color:#c99aff}
+header p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#eee8ff}
+main{max-width:760px;margin:auto;padding:15px}.card{background:white;border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 5px 22px #21143a0c}
+h2{font-size:17px;margin:0 0 12px}.muted{font-size:13px;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer}.choice,.tab{border:1.5px solid var(--line);background:white;border-radius:13px;padding:12px;text-align:left;color:var(--ink);font-weight:700}
+.active{border-color:var(--p)!important;background:#f4efff!important;color:#4e24c7}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}
+.upload{display:block;text-align:center;padding:15px;border:1.5px dashed #b7a4e9;border-radius:13px;background:#faf8ff;color:#4d2ca5;font-weight:700}
+input[type=file]{display:none}
+.preview{margin-top:10px;min-height:135px;background:#f3effb;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.preview img{max-width:100%;max-height:270px;object-fit:contain;display:none}.placeholder{text-align:center;padding:20px;color:#827991;font-size:13px}
+.cats{display:flex;gap:7px;overflow:auto;padding:1px 0 10px}.cat{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:20px;padding:8px 11px;font-size:12px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.item{border:1.5px solid var(--line);border-radius:13px;padding:9px;background:white;min-width:0}.item.active{border-color:var(--p);background:#f7f2ff}.item img{width:100%;height:125px;object-fit:contain;background:#f3effb;border-radius:9px;margin-bottom:7px}.item small{display:block;margin-top:4px}.itemSelect{width:100%;border:0;background:transparent;text-align:left;padding:0;color:var(--ink)}.deleteItem{margin-top:8px;border:1px solid #eadfea;background:#fff7fa;color:#a13a5c;border-radius:8px;padding:6px 8px;font-size:11px}.catalogEmpty{grid-column:1/-1;text-align:center;padding:18px;border:1px dashed #cbbde8;border-radius:12px;color:#817891;font-size:13px;line-height:1.5}
+.swatch{height:65px;border-radius:9px;margin-bottom:8px}.item strong{display:block;font-size:13px}.item small{font-size:11px;color:var(--muted)}
+.primary{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,var(--p),var(--p2));color:white;font-weight:800}
+.secondary{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:white;color:#4d2ca5;font-weight:700;margin-top:8px}
+#status{min-height:18px;margin-top:10px;color:#4e24c7;font-size:13px}
+.note{background:#f8f5ff;border-left:3px solid #8a5af2;padding:10px 12px;border-radius:8px;font-size:12px;color:#625879;line-height:1.45}
+#result{display:none}.resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.resultTile{background:#f6f3fb;border:1px solid var(--line);border-radius:13px;padding:10px;min-width:0}.resultTile img{width:100%;height:180px;object-fit:contain;border-radius:9px;background:#eee9f7}.resultTile strong{display:block;font-size:12px;margin-top:8px}.resultTile small{color:var(--muted);font-size:11px}.resultBanner{background:#211638;color:white;border-radius:13px;padding:14px;margin-bottom:12px}.resultBanner strong{display:block;margin-bottom:5px}.pill{display:inline-block;background:#eee7ff;color:#5527bd;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700;margin:3px 3px 0 0}
+@media(max-width:380px){.resultTile img{height:140px}}
+footer{text-align:center;padding:12px 20px 25px;color:#8a8498;font-size:12px}
+</style></head>
+<body>
+<header><div class="brand">♧ Giydir<span>.com</span></div><p>Kendini yeniden keşfet.<br>Kıyafetleri satın almadan önce üzerinde dene.</p></header>
+<main>
+<section class="card"><h2>1. Kendi fotoğrafın</h2>
+<div class="grid"><button class="choice active" data-kind="Tam boy">👤 Tam boy</button><button class="choice" data-kind="Belden yukarı">👕 Belden yukarı</button></div>
+<label class="upload" for="person" style="margin-top:12px">＋ Kendi fotoğrafını galeriden seç</label><input id="person" type="file" accept="image/*">
+<div class="preview"><div class="placeholder" id="personHint">Fotoğraf önizlemesi burada görünecek.</div><img id="personPreview" alt="Kişi fotoğrafı önizlemesi"></div>
+</section>
+<section class="card"><h2>2. Kıyafetini nereden seçeceksin?</h2>
+<div class="tabs"><button class="tab active" data-source="catalog">🛍️ Mağaza kataloğu</button><button class="tab" data-source="own">📸 Kendi kıyafetim</button></div>
+<div id="catalogPanel">
+ <label class="upload" for="catalogGarment">＋ Kataloğa kıyafet fotoğrafı ekle</label>
+ <div class="grid" style="margin-top:9px"><input id="productName" type="text" maxlength="80" placeholder="Ürün adı (isteğe bağlı)" style="display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px"><input id="storeName" type="text" maxlength="60" placeholder="Mağaza adı (isteğe bağlı)" style="display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px"></div>
+ <input id="productUrl" type="url" placeholder="Ürün bağlantısı https://… (isteğe bağlı)" style="display:block;width:100%;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:10px">
+ <input id="catalogGarment" type="file" accept="image/jpeg,image/png,image/webp">
+ <p class="muted">Kendi fotoğrafını veya mağazanın izin verdiği ürün görselini ekle. Mağaza adı ve ürün bağlantısı karta eklenir. Kayıtlar bu cihazın tarayıcısında saklanır; mağazalarla otomatik bağlantı henüz yoktur.</p>
+ <div class="cats" id="cats"></div><div class="products" id="products"></div>
+ <div class="note" style="margin-top:12px"><strong>Katalog yedeği</strong><br>Kıyafetlerini bir dosyaya kaydedebilir veya başka cihazda bu dosyayı içe aktarabilirsin. Yedek dosyası fotoğraflarını içerir; güvenli yerde sakla.</div>
+ <div class="grid" style="margin-top:9px"><button class="secondary" id="exportCatalog" type="button">⬇ Kataloğu yedekle</button><button class="secondary" id="importCatalogBtn" type="button">⬆ Yedeği içe aktar</button></div>
+ <input id="importCatalogFile" type="file" accept="application/json,.json">
+
+</div>
+<div id="ownPanel" hidden>
+ <label class="upload" for="garment">＋ Kıyafet fotoğrafı yükle</label><input id="garment" type="file" accept="image/*">
+ <div class="preview"><div class="placeholder" id="garmentHint">Denemek istediğin kıyafetin fotoğrafını seç.</div><img id="garmentPreview" alt="Kıyafet fotoğrafı önizlemesi"></div>
+ <div class="muted" style="margin:10px 0 6px;font-weight:700">Kıyafet kategorisi</div><div class="cats" id="ownCats"></div>
+ <p class="muted">Mümkünse kıyafeti tek başına, önden ve sade bir zeminde fotoğrafla.</p>
+</div>
+</section>
+<section class="card"><h2>3. Sanal denemeni hazırla</h2>
+<div class="note" id="serviceHealth" style="margin-bottom:10px">Sunucu bağlantısı kontrol ediliyor…</div><button class="primary" id="try">✦ Yapay zekâ ile giydirme</button><div id="status">Önce kendi fotoğrafını ve bir kıyafet seç.</div>
+<div class="note">AI denemesi yalnızca fotoğrafını kullanma izni bulunan yetişkin kişilerin fotoğraflarıyla yapılabilir. Reşit olmayan kişilerin fotoğraflarını yüklemeyin. Fotoğraflar deneme isteği sırasında harici AI sağlayıcısına gönderilir; sağlayıcının veri işleme ve saklama koşulları geçerlidir. API anahtarı sunucuda yetkili proje yöneticisi tarafından tanımlanmalıdır.</div><label class="muted" style="display:flex;gap:9px;align-items:flex-start;margin-top:10px"><input id="adultConsent" type="checkbox" style="display:block;width:18px;height:18px;flex:0 0 18px;margin:0"> Fotoğraftaki kişinin yetişkin olduğunu ve görseli kullanma iznim bulunduğunu onaylıyorum.</label>
+<button class="secondary" id="reset">Seçimleri temizle</button>
+</section>
+<section class="card" id="result"><h2>4. Sanal deneme sonucu</h2>
+<div class="resultBanner"><strong>✨ Giydir.com sonucu</strong><span style="font-size:12px;color:#e8defb">AI tarafından oluşturulan görsel burada görünecek.</span></div>
+<div class="resultTile"><img id="generatedResult" alt="Yapay zekâ ile oluşturulan sanal deneme sonucu" style="height:auto;max-height:560px;display:block;width:100%;object-fit:contain"></div>
+<div class="resultGrid"><div class="resultTile"><img id="resultPerson" alt="Seçilen kişi fotoğrafı"><strong>Senin fotoğrafın</strong><small id="resultKind"></small></div><div class="resultTile"><img id="resultGarment" alt="Seçilen kıyafet"><strong id="resultGarmentName">Seçilen kıyafet</strong><small id="resultSource"></small></div></div>
+<div style="margin-top:12px"><span class="pill" id="resultType"></span><span class="pill">Giydir.com önizlemesi</span></div>
+<p class="muted" style="margin:12px 0 0">Sonuç görseli yalnızca önizleme içindir; kıyafetin bedene tam uyumunu garanti etmez.</p>
+<button class="secondary" id="downloadResult">⬇ Sonucu telefona kaydet</button><button class="secondary" id="backToEdit">← Seçimleri düzenle</button>
+</section>
+</main><footer>Giydir.com · V14 yayın adayı · <a href="/privacy.html" style="color:#6b4ab0">Gizlilik ve kullanım bilgisi</a></footer>
+<script>
+const categories=["Üst giyim","Alt giyim","Elbise","Ceket","Ayakkabı"];
+let kind="Tam boy",category="Üst giyim",source="catalog",catalogItems=[],selectedCatalogId=null;
+const $=id=>document.getElementById(id);
+const DB_NAME="giydircom-local",DB_STORE="garments";
+function openCatalogDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE,{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveCatalogItem(item){const db=await openCatalogDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put({id:item.id,name:item.name,category:item.category,file:item.file,store:item.store||"",productUrl:item.productUrl||""});tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function deleteCatalogItem(id){const db=await openCatalogDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function loadCatalog(){try{const db=await openCatalogDB();const rows=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly"),req=tx.objectStore(DB_STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});db.close();catalogItems.forEach(x=>x.url&&URL.revokeObjectURL(x.url));catalogItems=rows.map(x=>({...x,store:x.store||"",productUrl:x.productUrl||"",url:URL.createObjectURL(x.file)}));renderProducts();updateBackupButton()}catch(e){$("status").textContent="Tarayıcı yerel kataloğu açamadı. Kıyafetleri bu oturumda kullanabilirsin."}}
+function updateBackupButton(){const b=$("exportCatalog");if(b)b.disabled=catalogItems.length===0}
+function fileToBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=()=>reject(r.error);r.readAsDataURL(file)})}
+function base64ToBlob(base64,type){const raw=atob(base64);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Blob([bytes],{type})}
+$("exportCatalog").onclick=async()=>{try{if(!catalogItems.length){$("status").textContent="Yedeklenecek kıyafet yok.";return}$("exportCatalog").disabled=true;const items=[];for(const x of catalogItems){items.push({name:x.name,category:x.category,store:x.store||"",productUrl:x.productUrl||"",type:x.file.type,data:await fileToBase64(x.file)})}const backup={app:"Giydir.com",version:2,createdAt:new Date().toISOString(),items};const blob=new Blob([JSON.stringify(backup)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="giydircom-katalog-yedegi.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$("status").textContent=catalogItems.length+" kıyafet yedek dosyasına aktarıldı."}catch(e){$("status").textContent="Yedek oluşturulamadı. Cihaz depolama alanını kontrol et."}finally{updateBackupButton()}};
+$("importCatalogBtn").onclick=()=>$("importCatalogFile").click();
+$("importCatalogFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>40*1024*1024)throw new Error("Yedek dosyası 40 MB sınırını aşıyor.");const backup=JSON.parse(await f.text());if(backup.app!=="Giydir.com"||!Array.isArray(backup.items))throw new Error("Bu dosya geçerli bir Giydir.com kataloğu değil.");if(backup.items.length>100)throw new Error("Yedekte en fazla 100 kıyafet olabilir.");let added=0;for(const item of backup.items){if(!["image/jpeg","image/png","image/webp"].includes(item.type)||typeof item.data!=="string"||!categories.includes(item.category))continue;const blob=base64ToBlob(item.data,item.type);if(blob.size>7*1024*1024)continue;const cleanName=String(item.name||"Kıyafet").slice(0,80);const safeUrl=(()=>{try{const u=new URL(item.productUrl||"");return u.protocol==="https:"?u.href:""}catch{return ""}})();const record={id:Date.now()+Math.random(),name:cleanName,category:item.category,store:String(item.store||"").slice(0,60),productUrl:safeUrl,file:blob};await saveCatalogItem(record);added++}await loadCatalog();$("status").textContent=added+" kıyafet yedekten içe aktarıldı."}catch(err){$("status").textContent=err.message||"Yedek okunamadı."}finally{e.target.value=""}};
+function renderCategoryButtons(targetId){const target=$(targetId);if(!target)return;target.innerHTML="";categories.forEach(c=>{let b=document.createElement("button");b.className="cat"+(c===category?" active":"");b.textContent=c;b.onclick=()=>{if(category!==c)selectedCatalogId=null;category=c;renderCats();renderProducts();renderOwnCats()};target.appendChild(b)})}
+function renderCats(){renderCategoryButtons("cats")}
+function renderOwnCats(){renderCategoryButtons("ownCats")}
+function renderProducts(){const area=$("products");area.innerHTML="";const items=catalogItems.filter(x=>x.category===category);if(!items.length){area.innerHTML="<div class=\"catalogEmpty\">Bu kategoride henüz kıyafet yok.<br>Yukarıdan fotoğraf ekleyebilirsin.</div>";return;}items.forEach(item=>{let d=document.createElement("div");d.className="item"+(item.id===selectedCatalogId?" active":"");let select=document.createElement("button");select.className="itemSelect";let img=document.createElement("img");img.src=item.url;img.alt=item.name;let strong=document.createElement("strong");strong.textContent=item.name;let small=document.createElement("small");small.textContent=[item.store,item.id===selectedCatalogId?"✓ Seçildi":"Kıyafeti seç"].filter(Boolean).join(" · ");select.append(img,strong,small);select.onclick=()=>{selectedCatalogId=item.id;renderProducts();$("status").textContent="Katalogdan seçildi: "+item.name};let del=document.createElement("button");del.className="deleteItem";del.textContent="Katalogdan sil";del.onclick=async()=>{try{await deleteCatalogItem(item.id)}catch(e){}URL.revokeObjectURL(item.url);catalogItems=catalogItems.filter(x=>x.id!==item.id);if(selectedCatalogId===item.id)selectedCatalogId=null;renderProducts();updateBackupButton();$("status").textContent="Kıyafet katalogdan silindi."};d.append(select);if(item.productUrl){let link=document.createElement("a");link.href=item.productUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Mağazada görüntüle ↗";link.style.cssText="display:block;margin-top:7px;font-size:12px;color:#5527bd;text-decoration:none";d.appendChild(link)}d.append(del);area.appendChild(d)})}
+$("catalogGarment").onchange=async e=>{const file=e.target.files[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>7*1024*1024){$("status").textContent="JPG, PNG veya WEBP seç. Dosya en fazla 7 MB olabilir.";e.target.value="";return;}let productUrl="";const rawUrl=$("productUrl").value.trim();if(rawUrl){try{const parsed=new URL(rawUrl);if(parsed.protocol!=="https:")throw new Error();productUrl=parsed.href}catch{$("status").textContent="Ürün bağlantısı https:// ile başlamalı. Fotoğraf yine de kataloğa eklenecek."}}
+ const item={id:Date.now()+Math.random(),name:$("productName").value.trim()||file.name.replace(/\.[^.]+$/,"")||"Kıyafetim",store:$("storeName").value.trim(),productUrl,file,url:URL.createObjectURL(file),category};catalogItems.push(item);selectedCatalogId=item.id;renderProducts();updateBackupButton();try{await saveCatalogItem(item);$("status").textContent="Kıyafet eklendi ve bu cihazda saklandı."}catch(err){$("status").textContent="Kıyafet eklendi; tarayıcı saklama izni vermediği için kalıcı kaydedilemedi."}e.target.value="";$("productName").value="";$("storeName").value="";$("productUrl").value=""};
+document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-kind]").forEach(x=>x.classList.remove("active"));b.classList.add("active");kind=b.dataset.kind});
+document.querySelectorAll("[data-source]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-source]").forEach(x=>x.classList.remove("active"));b.classList.add("active");source=b.dataset.source;$("catalogPanel").hidden=source!=="catalog";$("ownPanel").hidden=source!=="own";$("status").textContent=source==="own"?"AI denemesi için kıyafet fotoğrafını yükle.":"Katalogdan bir kıyafet seç veya yeni fotoğraf ekle."});
+function preview(inputId,imgId,hintId){$(inputId).onchange=e=>{let f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)){ $("status").textContent="JPG, PNG veya WEBP görsel seçmelisin.";e.target.value="";return;}if(f.size>7*1024*1024){$("status").textContent="Görsel en fazla 7 MB olabilir.";e.target.value="";return;}let url=URL.createObjectURL(f);$(imgId).src=url;$(imgId).style.display="block";$(hintId).style.display="none";$("status").textContent="Fotoğraf seçildi."}}
+preview("person","personPreview","personHint");preview("garment","garmentPreview","garmentHint");
+$("try").onclick=async()=>{
+ if(!$('adultConsent').checked){$('status').textContent="Devam etmek için yetişkin fotoğrafı ve kullanım izni onayını işaretle.";return;}
+ if(!$('person').files.length){$('status').textContent="Önce kişi fotoğrafını yükle.";return;}
+ const chosenGarment=source==="own"?$('garment').files[0]:catalogItems.find(x=>x.id===selectedCatalogId)?.file;
+ if(!chosenGarment){$('status').textContent=source==="own"?"Önce kıyafet fotoğrafını yükle.":"Katalogdan bir kıyafet seç veya fotoğraf ekle.";return;}
+ if(category==="Ayakkabı"){$('status').textContent="Ayakkabı denemesi bu ilk AI sürümünde henüz desteklenmiyor.";return;}
+ const button=$('try');button.disabled=true;button.textContent="⏳ Yapay zekâ hazırlıyor…";$('status').textContent="Deneme isteği başlatılıyor…";
+ const form=new FormData();form.append("person",$('person').files[0]);form.append("garment",chosenGarment);form.append("category",category);
+ try{
+  const startResponse=await fetch("/api/try-on",{method:"POST",body:form});
+  const started=await startResponse.json().catch(()=>({}));
+  if(!startResponse.ok||!started.id)throw new Error(started.error||"Deneme başlatılamadı.");
+  let completed=null;
+  for(let attempt=0;attempt<60;attempt++){
+   $('status').textContent="Yapay zekâ kıyafeti hazırlıyor… ("+(attempt+1)+"/60)";
+   await new Promise(resolve=>setTimeout(resolve,3000));
+   const pollResponse=await fetch("/api/try-on/"+encodeURIComponent(started.id),{headers:{Accept:"application/json"}});
+   const polled=await pollResponse.json().catch(()=>({}));
+   if(!pollResponse.ok)throw new Error(polled.error||"Deneme sonucu alınamadı.");
+   if(polled.status==="completed"&&polled.image){completed=polled;break;}
+   if(polled.status==="failed")throw new Error(polled.error||"AI denemesi tamamlanamadı.");
+  }
+  if(!completed)throw new Error("İşlem üç dakika içinde tamamlanmadı. Daha sonra tekrar deneyebilirsin.");
+  $('generatedResult').src=completed.image;
+  $('resultPerson').src=URL.createObjectURL($('person').files[0]);
+  $('resultGarment').src=URL.createObjectURL(chosenGarment);
+  $('resultKind').textContent=kind;
+  $('resultGarmentName').textContent=chosenGarment.name||"Yüklenen kıyafet";
+  $('resultSource').textContent=source==="catalog"?"Kişisel katalog":"Kendi kıyafetin";
+  $('resultType').textContent=category;
+  $('result').style.display="block";$('result').scrollIntoView({behavior:"smooth",block:"start"});
+  $('status').textContent=completed.message||"Sanal deneme tamamlandı.";
+ }catch(err){$('status').textContent=err.message||"Bağlantı hatası. Sunucunun çalıştığını kontrol edin.";}
+ finally{button.disabled=false;button.textContent="✦ Yapay zekâ ile giydirme";}
+};
+$("backToEdit").onclick=()=>{$("result").style.display="none";window.scrollTo({top:0,behavior:"smooth"})};
+$("reset").onclick=()=>{$("result").style.display="none";["person","garment"].forEach(id=>$(id).value="");["personPreview","garmentPreview"].forEach(id=>{$(id).style.display="none";$(id).removeAttribute("src")});["personHint","garmentHint"].forEach(id=>$(id).style.display="block");$("generatedResult").removeAttribute("src");catalogItems.forEach(x=>x.url&&URL.revokeObjectURL(x.url));catalogItems=[];selectedCatalogId=null;$("catalogGarment").value="";renderProducts();updateBackupButton();loadCatalog();$("status").textContent="Fotoğraf seçimleri temizlendi; kayıtlı katalog korundu."};
+async function checkServiceHealth(){const box=$("serviceHealth");try{const r=await fetch("/api/health",{headers:{Accept:"application/json"}});if(!r.ok)throw new Error();const info=await r.json();box.textContent=info.aiConfigured?"✓ Sunucu hazır · AI bağlantısı yapılandırılmış.":"! Sunucu çalışıyor; AI anahtarı henüz tanımlanmamış. Demo arayüzü kullanılabilir.";box.style.borderLeftColor=info.aiConfigured?"#23865b":"#c28a2b";}catch{box.textContent="! Sunucu bağlantısı bulunamadı. Site dosyası tek başına AI denemesi yapamaz; yayınlanmış sunucu gerekir.";box.style.borderLeftColor="#c28a2b";}}
+$("downloadResult").onclick=()=>{const src=$("generatedResult").src;if(!src){$("status").textContent="Önce bir sanal deneme sonucu oluştur.";return;}const a=document.createElement("a");a.href=src;a.download="giydircom-sonuc.jpg";document.body.appendChild(a);a.click();a.remove();};
+renderCats();renderOwnCats();renderProducts();loadCatalog();checkServiceHealth();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("/sw.js").catch(()=>{});}
+</script></body></html>
